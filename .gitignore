@@ -9,3 +9,7 @@ _gen/
 .impeccable
 PRODUCT.md
 DESIGN.md
+
+# Hugo
+.hugo_build.lock
+resources/
