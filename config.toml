@@ -80,3 +80,8 @@ weight = 40
 
 [permalinks]
 posts = "/posts/:title/"
+
+# Originals in page bundles are inputs to the resize pipeline; don't publish them.
+[[cascade]]
+  [cascade.build]
+    publishResources = false
