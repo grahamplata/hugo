@@ -1,0 +1,26 @@
+{{- /* Params: page, src, alt, caption, class, width, height, loading, sizes, bare (omit <figure>) */ -}}
+{{- $p := .page -}}
+{{- $alt := .alt | default "" -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $sizes := .sizes | default "(max-width: 600px) 400px, (max-width: 1200px) 800px, 1200px" -}}
+{{- $q := 85 -}}
+{{- if not $alt }}{{ warnf "Image without alt text: %s in %s" .src $p.RelPermalink }}{{ end -}}
+{{- $image := $p.Resources.GetMatch .src -}}
+{{- if not .bare }}<figure{{ with .class }} class="{{ . }}"{{ end }}>{{ end -}}
+{{- if and $image (ne $image.MediaType.SubType "svg") (ne $image.MediaType.SubType "gif") -}}
+  {{- $s := $image.Resize (printf "400x webp q%d" $q) -}}
+  {{- $m := $image.Resize (printf "800x webp q%d" $q) -}}
+  {{- $l := $image.Resize (printf "1200x webp q%d" $q) -}}
+  {{- $sj := $image.Resize (printf "400x jpeg q%d" $q) -}}
+  {{- $mj := $image.Resize (printf "800x jpeg q%d" $q) -}}
+  {{- $lj := $image.Resize (printf "1200x jpeg q%d" $q) -}}
+  <picture>
+    <source srcset="{{ $s.RelPermalink }} 400w, {{ $m.RelPermalink }} 800w, {{ $l.RelPermalink }} 1200w" type="image/webp" sizes="{{ $sizes }}">
+    <img src="{{ $mj.RelPermalink }}" srcset="{{ $sj.RelPermalink }} 400w, {{ $mj.RelPermalink }} 800w, {{ $lj.RelPermalink }} 1200w" sizes="{{ $sizes }}" alt="{{ $alt }}"
+         {{ with .width }}width="{{ . }}" {{ end }}{{ with .height }}height="{{ . }}" {{ end }}loading="{{ $loading }}" decoding="async">
+  </picture>
+{{- else -}}
+  {{- if not $image }}{{ warnf "Image not found: %s in %s" .src $p.RelPermalink }}{{ end -}}
+  <img src="{{ .src }}" alt="{{ $alt }}" {{ with .width }}width="{{ . }}" {{ end }}{{ with .height }}height="{{ . }}" {{ end }}loading="{{ $loading }}" decoding="async">
+{{- end -}}
+{{- if not .bare }}{{ with .caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}</figure>{{ end -}}
