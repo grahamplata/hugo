@@ -8,15 +8,6 @@
 <link rel="stylesheet" href="{{ "css/fonts.css" | absURL }}">
 <link rel="stylesheet" href="{{ "css/syntax.css" | absURL }}">
 <link rel="stylesheet" href="{{ "css/main.css" | absURL }}">
-{{ if .Site.Params.googleAnalytics }}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ .Site.Params.googleAnalytics }}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', '{{ .Site.Params.googleAnalytics }}');
-</script>
-{{ end }}
 <script>
   (function () {
     try {
